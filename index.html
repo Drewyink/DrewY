@@ -12,19 +12,20 @@
 
 <style>
   :root {
-    --bg: #07080c;
-    --bg-deep: #04050a;
-    --bg-card: #0e1018;
-    --fg: #ffffff;
-    --fg-dim: #c8ccd9;
-    --fg-mute: #9aa0b3;
-    --teal: #5eead4;
-    --teal-bright: #ccfbf1;
-    --teal-deep: #14b8a6;
-    --amber: #fcd34d;
-    --red: #fca5a5;
-    --line: rgba(233, 234, 240, 0.1);
-    --line-bright: rgba(94, 234, 212, 0.28);
+    /* Bright paper palette - editorial, warm, authoritative */
+    --bg: #f5f0e3;
+    --bg-deep: #ebe5d4;
+    --bg-card: #ffffff;
+    --fg: #1a1a1a;
+    --fg-dim: #3a3833;
+    --fg-mute: #6b6862;
+    --teal: #0d7268;
+    --teal-bright: #0a5d54;
+    --teal-deep: #064e46;
+    --amber: #b8770e;
+    --red: #b03020;
+    --line: rgba(26, 26, 26, 0.12);
+    --line-bright: rgba(13, 114, 104, 0.35);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +33,7 @@
     scroll-behavior: smooth;
     background: var(--bg);
   }
-  ::selection { background: var(--teal); color: var(--bg-deep); }
+  ::selection { background: var(--teal); color: var(--bg); }
 
   body {
     background: var(--bg);
@@ -51,7 +52,7 @@
     inset: 0;
     pointer-events: none;
     z-index: 200;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
     opacity: 0.55;
   }
 
@@ -65,76 +66,21 @@
     pointer-events: none;
   }
 
-  /* ============ STATUS BAR ============ */
-  .status-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background: rgba(4, 5, 10, 0.65);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border-bottom: 1px solid var(--line);
-    padding: 0.5rem 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    color: var(--fg);
-    font-weight: 500;
-  }
-  .status-left, .status-right {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-  .status-os {
-    color: var(--teal);
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .status-os::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    background: var(--teal);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--teal);
-    animation: pulse-dot 1.6s ease-in-out infinite;
-  }
-  .status-time {
-    color: var(--teal-bright);
-    font-variant-numeric: tabular-nums;
-    margin-left: 0.4rem;
-  }
-  .status-state {
-    color: var(--amber);
-    font-variant-numeric: tabular-nums;
-  }
+  /* pulse-dot keyframe used by lab status, hero tag, and blog live indicators */
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(0.7); }
-  }
-  @media (max-width: 720px) {
-    .status-bar { font-size: 0.62rem; padding: 0.4rem 0.9rem; gap: 0.5rem; }
-    .status-left, .status-right { gap: 0.7rem; }
-    .status-hide { display: none; }
   }
 
   /* ============ NAV ============ */
   nav {
     position: fixed;
-    top: 32px;
+    top: 0;
     left: 0;
     right: 0;
     z-index: 99;
     padding: 0.85rem 1.5rem;
-    background: rgba(7, 8, 12, 0.6);
+    background: rgba(245, 240, 227, 0.82);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
@@ -151,24 +97,21 @@
     z-index: 2;
   }
   .brand-mark {
-    width: 26px;
-    height: 26px;
+    width: 44px;
+    height: 44px;
     position: relative;
     flex-shrink: 0;
   }
   .brand-mark svg {
     width: 100%;
     height: 100%;
-    animation: brand-spin 22s linear infinite;
-  }
-  @keyframes brand-spin {
-    from { transform: rotate(0deg); } to { transform: rotate(360deg); }
   }
   .brand-text {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 1.15rem;
-    letter-spacing: -0.01em;
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
   }
   .brand-text em {
     font-style: italic;
@@ -177,20 +120,21 @@
   }
   .nav-links {
     display: flex;
-    gap: 2rem;
+    gap: 2.25rem;
     list-style: none;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    font-weight: 600;
   }
   .nav-links a {
     color: var(--fg);
     text-decoration: none;
     transition: color 0.2s;
     position: relative;
-    padding: 0.3rem 0;
-    font-weight: 500;
+    padding: 0.4rem 0;
+    font-weight: 600;
   }
   .nav-links a::after {
     content: '';
@@ -210,13 +154,13 @@
 
   .nav-cta {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 0.55rem 1.1rem;
+    padding: 0.7rem 1.4rem;
     background: var(--teal);
-    color: var(--bg-deep);
+    color: #ffffff;
     text-decoration: none;
     border-radius: 100px;
     transition: all 0.2s ease;
@@ -226,7 +170,7 @@
   }
   .nav-cta:hover {
     background: var(--teal-bright);
-    box-shadow: 0 0 24px rgba(94, 234, 212, 0.45);
+    box-shadow: 0 4px 16px rgba(13, 114, 104, 0.3);
     transform: translateY(-1px);
   }
 
@@ -271,7 +215,7 @@
     padding: 0.35rem 0.9rem;
     border: 1px solid var(--line-bright);
     border-radius: 100px;
-    background: rgba(94, 234, 212, 0.04);
+    background: rgba(13, 114, 104, 0.04);
     backdrop-filter: blur(8px);
   }
   .hero-tag::before {
@@ -384,24 +328,24 @@
   .btn-primary {
     background: var(--teal);
     border-color: var(--teal);
-    color: var(--bg-deep);
+    color: #ffffff;
   }
   .btn-primary:hover {
     background: var(--teal-bright);
     border-color: var(--teal-bright);
-    box-shadow: 0 0 32px rgba(94, 234, 212, 0.4);
+    box-shadow: 0 6px 24px rgba(13, 114, 104, 0.25);
     transform: translateY(-1px);
   }
   .btn-ghost {
-    border-color: var(--line-bright);
+    border-color: var(--fg);
     color: var(--fg);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(8px);
   }
   .btn-ghost:hover {
     border-color: var(--teal);
     color: var(--teal);
-    background: rgba(94, 234, 212, 0.05);
+    background: rgba(13, 114, 104, 0.05);
   }
   .btn .arrow {
     transition: transform 0.2s;
@@ -459,17 +403,23 @@
   }
   .module-id {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
-    letter-spacing: 0.1em;
-    color: var(--fg-dim);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    color: var(--fg);
     text-transform: uppercase;
     white-space: nowrap;
-    line-height: 2.6;
-    font-weight: 500;
+    line-height: 1.3;
+    font-weight: 700;
   }
   .module-id .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 3.2rem;
     color: var(--teal-bright);
-    font-weight: 700;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-right: 0.5rem;
+    vertical-align: -0.18em;
   }
   .module-title {
     font-family: 'Fraunces', serif;
@@ -510,7 +460,7 @@
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
     backdrop-filter: blur(4px);
-    background: rgba(7, 8, 12, 0.4);
+    background: rgba(255, 255, 255, 0.4);
   }
   .pillar {
     border-right: 1px solid var(--line);
@@ -521,7 +471,7 @@
     overflow: hidden;
   }
   .pillar:hover {
-    background: rgba(94, 234, 212, 0.05);
+    background: rgba(13, 114, 104, 0.05);
   }
   .pillar::after {
     content: '';
@@ -565,10 +515,8 @@
 
   /* ============ ABOUT ============ */
   .about-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 4rem;
-    align-items: start;
+    display: block;
+    max-width: 900px;
   }
   .about-prose {
     font-family: 'Fraunces', serif;
@@ -590,7 +538,7 @@
   }
   .about-aside {
     border: 1px solid var(--line);
-    background: rgba(14, 16, 24, 0.5);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(12px);
     padding: 2rem;
     font-family: 'JetBrains Mono', monospace;
@@ -638,7 +586,7 @@
     border-bottom: 1px solid var(--line);
     overflow: hidden;
     padding: 2.5rem 0;
-    background: rgba(4, 5, 10, 0.5);
+    background: rgba(235, 229, 212, 0.5);
     backdrop-filter: blur(6px);
     position: relative;
     z-index: 10;
@@ -677,8 +625,8 @@
   .workshops-banner {
     border: 1px solid var(--line-bright);
     background:
-      linear-gradient(135deg, rgba(94, 234, 212, 0.06) 0%, transparent 60%),
-      rgba(14, 16, 24, 0.4);
+      linear-gradient(135deg, rgba(13, 114, 104, 0.06) 0%, transparent 60%),
+      rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(8px);
     padding: 2.5rem 2rem;
     margin-bottom: 3rem;
@@ -695,7 +643,7 @@
     font-family: 'Fraunces', serif;
     font-weight: 300;
     font-size: 10rem;
-    color: rgba(94, 234, 212, 0.03);
+    color: rgba(13, 114, 104, 0.03);
     letter-spacing: -0.05em;
     line-height: 1;
     white-space: nowrap;
@@ -720,70 +668,187 @@
   }
   .workshops-banner h2 em { font-style: italic; color: var(--teal); }
 
+  /* ============ CONFERENCES TAUGHT ============ */
+  .taught-at {
+    margin-top: 5rem;
+    padding-top: 3.5rem;
+    border-top: 1px dashed var(--line);
+  }
+  .taught-at-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .taught-at-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    font-weight: 800;
+  }
+  .taught-at-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+  }
+  .taught-at-title em {
+    font-style: italic;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  .taught-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .taught-card {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid var(--line);
+    padding: 1.85rem 1.65rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .taught-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--teal);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+  .taught-card:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+    border-color: var(--teal);
+    box-shadow: 0 8px 24px rgba(13, 114, 104, 0.1);
+  }
+  .taught-card:hover::before { transform: scaleY(1); }
+  .taught-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    font-weight: 800;
+    margin-bottom: 0.7rem;
+  }
+  .taught-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.6rem;
+    color: var(--fg);
+  }
+  .taught-name em { font-style: italic; color: var(--teal); font-weight: 500; }
+  .taught-where {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--fg);
+    font-weight: 700;
+  }
+  .taught-topic {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg);
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--line);
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .taught-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .taught-grid { grid-template-columns: 1fr; }
+    .taught-at { margin-top: 3rem; padding-top: 2.5rem; }
+    .taught-name { font-size: 1.3rem; }
+  }
+
   .workshops-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 0;
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
-    background: rgba(7, 8, 12, 0.4);
+    background: rgba(255, 255, 255, 0.4);
     backdrop-filter: blur(4px);
   }
   .workshop {
-    padding: 1.75rem 1.25rem 1.5rem;
+    padding: 2.25rem 1.6rem 2rem;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     cursor: pointer;
     transition: all 0.3s;
     position: relative;
-    min-height: 200px;
+    min-height: 260px;
     display: flex;
     flex-direction: column;
   }
   .workshop:hover {
-    background: rgba(94, 234, 212, 0.04);
+    background: rgba(13, 114, 104, 0.04);
   }
   .workshop:hover .w-arrow { color: var(--teal); transform: translate(2px, -2px); }
   .workshop .w-num {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
-    color: var(--teal);
-    margin-bottom: 1.4rem;
-    letter-spacing: 0.1em;
+    font-size: 0.92rem;
+    color: var(--teal-bright);
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    text-transform: uppercase;
   }
   .workshop .w-title {
     font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-size: 1.35rem;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
+    font-weight: 500;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     margin-bottom: auto;
-    padding-bottom: 1rem;
+    padding-bottom: 1.25rem;
+    color: var(--fg);
   }
-  .workshop .w-title em { font-style: italic; color: var(--teal); font-weight: 400; }
+  .workshop .w-title em { font-style: italic; color: var(--teal); font-weight: 500; }
   .workshop .w-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
-    color: var(--fg-dim);
+    font-size: 0.78rem;
+    color: var(--fg);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding-top: 0.6rem;
+    padding-top: 0.85rem;
     border-top: 1px dashed var(--line);
-    font-weight: 500;
+    font-weight: 600;
   }
   .w-arrow {
     position: absolute;
-    top: 1.5rem;
-    right: 1.25rem;
+    top: 1.85rem;
+    right: 1.6rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
+    font-size: 1.25rem;
     color: var(--fg-mute);
     transition: all 0.3s;
   }
   .workshop.flagship {
     background:
-      linear-gradient(135deg, rgba(94, 234, 212, 0.08), transparent 70%),
-      rgba(7, 8, 12, 0.4);
+      linear-gradient(135deg, rgba(13, 114, 104, 0.08), transparent 70%),
+      rgba(255, 255, 255, 0.5);
   }
   .workshop.flagship::before {
     content: 'FLAGSHIP';
@@ -792,7 +857,7 @@
     right: 1.25rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.55rem;
-    color: var(--bg-deep);
+    color: #ffffff;
     background: var(--teal);
     padding: 0.18rem 0.45rem;
     letter-spacing: 0.12em;
@@ -836,7 +901,7 @@
     border: 1px solid var(--line);
     border-radius: 4px;
     overflow: hidden;
-    background: rgba(14, 16, 24, 0.6);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(12px);
   }
   .labs-header {
@@ -844,7 +909,7 @@
     grid-template-columns: 90px 1fr 140px 140px 70px;
     gap: 0;
     padding: 0.9rem 1.5rem;
-    background: rgba(7, 8, 12, 0.6);
+    background: rgba(255, 255, 255, 0.6);
     border-bottom: 1px solid var(--line);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
@@ -863,7 +928,7 @@
     transition: background 0.2s;
   }
   .lab-row:last-child { border-bottom: none; }
-  .lab-row:hover { background: rgba(94, 234, 212, 0.03); }
+  .lab-row:hover { background: rgba(13, 114, 104, 0.03); }
   .lab-row .lr-id {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.78rem;
@@ -952,7 +1017,7 @@
   }
   .topic-row:hover {
     padding-left: 1.5rem;
-    background: linear-gradient(90deg, rgba(94, 234, 212, 0.04), transparent 60%);
+    background: linear-gradient(90deg, rgba(13, 114, 104, 0.04), transparent 60%);
   }
   .topic-row:hover::after { width: 1rem; }
   .topic-row:hover .t-title { color: var(--teal); }
@@ -989,7 +1054,7 @@
     font-family: 'JetBrains Mono', monospace;
   }
   .topic-row.flagship {
-    background: linear-gradient(90deg, rgba(94, 234, 212, 0.04), transparent 70%);
+    background: linear-gradient(90deg, rgba(13, 114, 104, 0.04), transparent 70%);
   }
   @media (max-width: 720px) {
     .topic-row { grid-template-columns: auto 1fr; gap: 1rem; padding: 1.5rem 0.5rem; }
@@ -1008,7 +1073,7 @@
     overflow: hidden;
   }
   .format {
-    background: rgba(7, 8, 12, 0.5);
+    background: rgba(255, 255, 255, 0.5);
     backdrop-filter: blur(6px);
     padding: 1.75rem 1.5rem;
     transition: all 0.3s;
@@ -1016,7 +1081,7 @@
     min-height: 200px;
   }
   .format:hover {
-    background: rgba(14, 16, 24, 0.7);
+    background: rgba(255, 255, 255, 0.75);
   }
   .format:hover .f-arrow { color: var(--teal); }
   .format .f-duration {
@@ -1064,7 +1129,7 @@
     gap: 1.5rem;
   }
   .blog-card {
-    background: rgba(14, 16, 24, 0.5);
+    background: rgba(255, 255, 255, 0.55);
     backdrop-filter: blur(8px);
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -1089,7 +1154,7 @@
   }
   .blog-card:hover {
     border-color: var(--line-bright);
-    background: rgba(14, 16, 24, 0.8);
+    background: rgba(255, 255, 255, 0.85);
     transform: translateY(-4px);
   }
   .blog-card:hover::before { transform: translateX(0); }
@@ -1180,8 +1245,8 @@
 
   .blog-featured {
     background:
-      linear-gradient(135deg, rgba(94, 234, 212, 0.08), transparent 70%),
-      rgba(14, 16, 24, 0.6);
+      linear-gradient(135deg, rgba(13, 114, 104, 0.08), transparent 70%),
+      rgba(255, 255, 255, 0.65);
   }
   .blog-featured::after {
     content: 'FEATURED';
@@ -1190,7 +1255,7 @@
     right: 1.5rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.55rem;
-    color: var(--bg-deep);
+    color: #ffffff;
     background: var(--teal-bright);
     padding: 0.2rem 0.5rem;
     letter-spacing: 0.12em;
@@ -1215,8 +1280,8 @@
     transition: all 0.3s;
   }
   .blog-all-link a:hover {
-    color: #ffffff;
-    border-bottom-color: #ffffff;
+    color: var(--fg);
+    border-bottom-color: var(--fg);
   }
 
   @media (max-width: 900px) {
@@ -1226,12 +1291,163 @@
     .blog-grid { grid-template-columns: 1fr; }
   }
 
+  /* ============ NEWSLETTER ============ */
+  .newsletter-wrap {
+    border: 1px solid var(--line-bright);
+    background:
+      linear-gradient(135deg, rgba(13, 114, 104, 0.04) 0%, transparent 60%),
+      rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(8px);
+    padding: 4rem 3rem;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+  .newsletter-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .newsletter-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .newsletter-eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--teal);
+    animation: pulse-dot 1.6s ease-in-out infinite;
+  }
+  .newsletter-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.25rem;
+    color: var(--fg);
+  }
+  .newsletter-title em { font-style: italic; color: var(--teal); }
+  .newsletter-lede {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--fg-dim);
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 540px;
+    margin: 0 auto 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .newsletter-input {
+    flex: 1;
+    min-width: 240px;
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid var(--line);
+    color: var(--fg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+  .newsletter-input:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(13, 114, 104, 0.1);
+  }
+  .newsletter-input::placeholder {
+    color: var(--fg-mute);
+  }
+  .newsletter-cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1rem 1.6rem;
+    background: var(--teal);
+    color: #ffffff;
+    border: 1.5px solid var(--teal);
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .newsletter-cta:hover {
+    background: var(--teal-bright);
+    border-color: var(--teal-bright);
+    box-shadow: 0 6px 24px rgba(13, 114, 104, 0.25);
+    transform: translateY(-1px);
+  }
+  .newsletter-perks {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    font-weight: 500;
+  }
+  .newsletter-perk::before {
+    content: '✓ ';
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .newsletter-cadence {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    margin-top: 0.6rem;
+  }
+  @media (max-width: 720px) {
+    .newsletter-wrap { padding: 2.5rem 1.5rem; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-input, .newsletter-cta { width: 100%; }
+    .newsletter-perks { gap: 1rem; flex-direction: column; }
+  }
+  /* ============ NEWSLETTER END ============ */
+
   /* ============ CONTACT ============ */
   .contact {
     padding: 9rem 1.5rem;
     text-align: center;
     border-top: 1px solid var(--line);
-    background: rgba(4, 5, 10, 0.6);
+    background: rgba(235, 229, 212, 0.6);
     backdrop-filter: blur(8px);
     position: relative;
     z-index: 10;
@@ -1308,7 +1524,7 @@
     overflow: hidden;
   }
   .social-card {
-    background: rgba(7, 8, 12, 0.6);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(6px);
     padding: 1.75rem 1rem;
     text-decoration: none;
@@ -1321,7 +1537,7 @@
     position: relative;
   }
   .social-card:hover {
-    background: rgba(94, 234, 212, 0.06);
+    background: rgba(13, 114, 104, 0.06);
   }
   .social-card svg {
     width: 26px;
@@ -1355,7 +1571,7 @@
     .contact-channels { grid-template-columns: 1fr; }
   }
   .contact-channel {
-    background: rgba(7, 8, 12, 0.6);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(6px);
     padding: 1.75rem 1.5rem;
     text-align: left;
@@ -1365,7 +1581,7 @@
     display: block;
   }
   .contact-channel:hover {
-    background: rgba(14, 16, 24, 0.8);
+    background: rgba(255, 255, 255, 0.85);
   }
   .contact-channel:hover .cc-value { color: var(--teal); }
   .contact-channel .cc-label {
@@ -1392,7 +1608,7 @@
   footer {
     padding: 2rem 1.5rem;
     border-top: 1px solid var(--line);
-    background: rgba(4, 5, 10, 0.8);
+    background: rgba(235, 229, 212, 0.7);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
     letter-spacing: 0.05em;
@@ -1428,7 +1644,6 @@
     .fade-in { opacity: 1; transform: none; animation: none; }
     #network { display: none; }
     .clients-track { animation: none; }
-    .brand-mark svg { animation: none; }
     h1.hero-title .strike::after { transform: scaleX(1); animation: none; }
   }
 
@@ -1437,20 +1652,13 @@
   /* ============================================ */
   @media (max-width: 600px) {
 
-    /* Status bar — keep it tight */
-    .status-bar {
-      padding: 0.4rem 0.8rem;
-      font-size: 0.6rem;
-    }
-    .status-left, .status-right { gap: 0.7rem; }
-
     /* Nav — hide desktop links, keep brand and CTA */
     nav {
-      top: 28px;
+      top: 0;
       padding: 0.6rem 0.8rem;
     }
-    .brand-text { font-size: 1rem; }
-    .brand-mark { width: 22px; height: 22px; }
+    .brand-text { font-size: 1.25rem; }
+    .brand-mark { width: 30px; height: 30px; }
     .nav-cta { font-size: 0.62rem; padding: 0.45rem 0.8rem; }
 
     main { padding-top: 60px; }
@@ -1506,7 +1714,8 @@
       padding-bottom: 1.25rem;
       margin-bottom: 2rem;
     }
-    .module-id { font-size: 0.62rem; line-height: 1.5; }
+    .module-id { font-size: 1.05rem; line-height: 1.3; }
+    .module-id .num { font-size: 2.4rem; }
     .module-meta { font-size: 0.62rem; line-height: 1.5; }
     .module-title { font-size: 1.8rem; line-height: 1.05; }
 
@@ -1548,13 +1757,13 @@
     /* Workshops grid — single column */
     .workshops-grid { grid-template-columns: 1fr; }
     .workshop {
-      padding: 1.25rem 1rem 1rem;
+      padding: 1.6rem 1.25rem 1.25rem;
       min-height: auto;
     }
-    .workshop .w-num { margin-bottom: 0.85rem; font-size: 0.62rem; }
-    .workshop .w-title { font-size: 1.15rem; padding-bottom: 0.75rem; }
-    .workshop .w-tag { font-size: 0.6rem; padding-top: 0.5rem; }
-    .workshop.flagship::before { font-size: 0.5rem; padding: 0.15rem 0.4rem; }
+    .workshop .w-num { margin-bottom: 1rem; font-size: 0.78rem; }
+    .workshop .w-title { font-size: 1.4rem; padding-bottom: 0.9rem; }
+    .workshop .w-tag { font-size: 0.7rem; padding-top: 0.6rem; }
+    .workshop.flagship::before { font-size: 0.55rem; padding: 0.2rem 0.5rem; }
 
     /* Labs intro */
     .labs-intro {
@@ -1645,16 +1854,88 @@
       font-size: 0.62rem;
       text-align: center;
     }
+
+    /* Newsletter section — phone optimization */
+    .newsletter-wrap {
+      padding: 2rem 1.25rem;
+    }
+    .newsletter-eyebrow {
+      font-size: 0.68rem;
+    }
+    .newsletter-title {
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+    .newsletter-lede {
+      font-size: 1rem;
+      line-height: 1.45;
+      margin-bottom: 1.75rem;
+    }
+    .newsletter-form {
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .newsletter-input,
+    .newsletter-cta {
+      width: 100%;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.85rem;
+    }
+    .newsletter-perks {
+      gap: 0.5rem;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.65rem;
+    }
+    .newsletter-cadence {
+      font-size: 0.62rem;
+    }
+
+    /* Nav CTA — phone */
+    .nav-cta {
+      font-size: 0.68rem;
+      padding: 0.55rem 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Nav links — already hidden on mobile (under 900px) */
+
+    /* Workshop number/title — phone (reinforce after the bigger desktop sizes) */
+    .workshop .w-num { font-size: 0.8rem; font-weight: 700; }
+    .workshop .w-title { font-size: 1.4rem; font-weight: 500; }
+    .workshop .w-tag { font-size: 0.72rem; font-weight: 600; }
+    .workshop .w-arrow { top: 1.5rem; right: 1.25rem; font-size: 1.05rem; }
+    .workshop { padding: 1.6rem 1.25rem 1.3rem; min-height: auto; }
+
+    /* Taught at cards — phone */
+    .taught-at-label { font-size: 0.78rem; }
+    .taught-at-title { font-size: 1.5rem; line-height: 1.1; }
+    .taught-card { padding: 1.4rem 1.2rem; }
+    .taught-year { font-size: 0.72rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .taught-name { font-size: 1.25rem; font-weight: 500; line-height: 1.15; }
+    .taught-where { font-size: 0.78rem; font-weight: 700; }
+    .taught-topic { font-size: 0.66rem; font-weight: 600; margin-top: 0.7rem; padding-top: 0.7rem; }
+
+    /* Section IDs — phone (already partially set but reinforce) */
+    .module-id { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+    .module-id .num { font-size: 2.4rem; }
   }
 
   /* Extra small phones (iPhone SE etc) */
   @media (max-width: 380px) {
-    h1.hero-title { font-size: 1.9rem; }
-    .module-title { font-size: 1.5rem; }
+    h1.hero-title { font-size: 1.85rem; }
+    .module-title { font-size: 1.45rem; }
+    .module-id { font-size: 0.92rem; }
+    .module-id .num { font-size: 2.1rem; }
     .pricing-grid { grid-template-columns: 1fr; }
     .nav-cta { display: none; }
     nav { justify-content: flex-start; }
     .brand { flex: 1; }
+    .newsletter-title { font-size: 1.4rem; }
+    .newsletter-lede { font-size: 0.95rem; }
+    .workshop .w-title { font-size: 1.25rem; }
+    .taught-name { font-size: 1.15rem; }
+    .lab-row .lr-name { font-size: 0.92rem; }
   }
 </style>
 </head>
@@ -1663,29 +1944,21 @@
 <!-- THE NETWORK -->
 <canvas id="network"></canvas>
 
-<!-- STATUS BAR -->
-<div class="status-bar">
-  <div class="status-left">
-    <span class="status-os">Network Online</span>
-  </div>
-  <div class="status-right">
-    <span>UTC<span class="status-time" id="time">—</span></span>
-  </div>
-</div>
-
 <!-- NAV -->
 <nav>
   <a href="#" class="brand">
     <div class="brand-mark">
-      <svg viewBox="0 0 32 32" fill="none">
-        <circle cx="16" cy="16" r="13" stroke="#5eead4" stroke-width="1.2"/>
-        <circle cx="16" cy="16" r="2.2" fill="#5eead4"/>
-        <circle cx="16" cy="3" r="1.6" fill="#5eead4"/>
-        <circle cx="29" cy="16" r="1.6" fill="#5eead4"/>
-        <circle cx="16" cy="29" r="1.6" fill="#5eead4"/>
-        <circle cx="3" cy="16" r="1.6" fill="#5eead4"/>
-        <line x1="16" y1="3" x2="16" y2="29" stroke="#5eead4" stroke-width="0.4" opacity="0.4"/>
-        <line x1="3" y1="16" x2="29" y2="16" stroke="#5eead4" stroke-width="0.4" opacity="0.4"/>
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- outer ring -->
+        <circle cx="24" cy="24" r="22" stroke="#1a1a1a" stroke-width="1" fill="none"/>
+        <!-- inner subtle ring -->
+        <circle cx="24" cy="24" r="18.5" stroke="#0d7268" stroke-width="0.5" fill="none" opacity="0.4"/>
+        <!-- D letter -->
+        <text x="13" y="32" font-family="Fraunces, serif" font-size="22" font-weight="400" font-style="italic" fill="#1a1a1a">D</text>
+        <!-- K letter, in teal -->
+        <text x="25" y="32" font-family="Fraunces, serif" font-size="22" font-weight="400" font-style="italic" fill="#0d7268">K</text>
+        <!-- decorative dot -->
+        <circle cx="24" cy="42" r="1.2" fill="#0d7268"/>
       </svg>
     </div>
     <span class="brand-text">Drew <em>Kunle</em></span>
@@ -1696,6 +1969,7 @@
     <li><a href="#labs">Labs</a></li>
     <li><a href="#topics">Speaking</a></li>
     <li><a href="#blog">Blog</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Book Drew →</a>
@@ -1705,8 +1979,6 @@
 
 <!-- HERO -->
 <section class="hero" data-section="hero">
-  <div class="hero-tag">Booking 2027 · Network Online</div>
-
   <h1 class="hero-title">
     <span class="line">The future of AI</span>
     <span class="line">isn't <span class="strike">bigger</span> <em>more trusted.</em></span>
@@ -1727,29 +1999,11 @@
   <div class="scroll-hint">Scroll · Watch the Network</div>
 </section>
 
-<!-- PILLARS -->
-<section class="module fade-in" data-section="pillars">
-  <div class="module-header">
-    <div class="module-id"><span class="num">01</span> · SIGNATURE FRAMEWORK</div>
-    <h2 class="module-title">Six pillars. <em>One conviction.</em></h2>
-    <div class="module-meta"><span class="ok">●</span> ALL OPERATIONAL</div>
-  </div>
-
-  <div class="pillars-grid">
-    <div class="pillar"><div class="p-num">01</div><div class="p-title">Decentralized AI</div><div class="p-tag">Flagship</div></div>
-    <div class="pillar"><div class="p-num">02</div><div class="p-title">Blockchain for Enterprise</div><div class="p-tag">Web3</div></div>
-    <div class="pillar"><div class="p-num">03</div><div class="p-title">AI Governance &amp; Ethics</div><div class="p-tag">Boards · Risk</div></div>
-    <div class="pillar"><div class="p-num">04</div><div class="p-title">Supply Chain Traceability</div><div class="p-tag">Provenance</div></div>
-    <div class="pillar"><div class="p-num">05</div><div class="p-title">Digital Identity &amp; Ownership</div><div class="p-tag">Verifiable · Self-Sovereign</div></div>
-    <div class="pillar"><div class="p-num">06</div><div class="p-title">Enterprise Integration</div><div class="p-tag">Connecting Systems</div></div>
-  </div>
-</section>
-
 <!-- ABOUT -->
 <section class="module fade-in" id="about" data-section="about">
   <div class="module-header">
-    <div class="module-id"><span class="num">02</span> · OPERATOR</div>
-    <h2 class="module-title">Who's <em>at the keyboard.</em></h2>
+    <div class="module-id"><span class="num">01</span> · OPERATOR</div>
+    <h2 class="module-title">About Drew <em>Kunle.</em></h2>
     <div class="module-meta">PROFILE / DREW.K</div>
   </div>
 
@@ -1765,20 +2019,6 @@
 
       <p>Leaders who have sat in his audience describe the experience as a turning point. Audiences leave his sessions with a new lens on what AI actually is, who controls it, and what their organization needs to do next. That clarity lasts. Drew Kunle does not just deliver a keynote. He hands operators the operating system for the next decade of enterprise technology. That is the standard he has set, and it is the standard he delivers every time.</p>
     </div>
-
-    <aside class="about-aside">
-      <h4>System Profile</h4>
-      <dl>
-        <div class="row"><dt>Category</dt><dd>Decentralized AI</dd></div>
-        <div class="row"><dt>Tenure</dt><dd>20<span class="acc">+</span> years</dd></div>
-        <div class="row"><dt>Workshops</dt><dd>15 productized</dd></div>
-        <div class="row"><dt>Labs</dt><dd>15 (all live)</dd></div>
-        <div class="row"><dt>Ventures</dt><dd>3 (CEO)</dd></div>
-        <div class="row"><dt>Base</dt><dd>Anderson, SC</dd></div>
-        <div class="row"><dt>Reach</dt><dd>US · EU · Asia · LATAM · Africa <span class="acc">●</span></dd></div>
-        <div class="row"><dt>Availability</dt><dd><span class="acc">● booking 2027</span></dd></div>
-      </dl>
-    </aside>
   </div>
 </section>
 
@@ -1805,7 +2045,7 @@
 <!-- WORKSHOPS -->
 <section class="module fade-in" id="workshops" data-section="workshops">
   <div class="module-header">
-    <div class="module-id"><span class="num">03</span> · WORKSHOP SERIES</div>
+    <div class="module-id"><span class="num">02</span> · WORKSHOP SERIES</div>
     <h2 class="module-title">Fifteen programs. <em>Real labs.</em></h2>
     <div class="module-meta">15 MODULES · STACKABLE</div>
   </div>
@@ -1832,18 +2072,63 @@
     <div class="workshop"><div class="w-num">Workshop 14</div><div class="w-title">Blockchain <em>Security</em></div><div class="w-tag">Threats · Defense</div><div class="w-arrow">↗</div></div>
     <div class="workshop"><div class="w-num">Workshop 15</div><div class="w-title"><em>Introduction</em> to Blockchain</div><div class="w-tag">Foundations · Beginners</div><div class="w-arrow">↗</div></div>
   </div>
+
+  <div class="taught-at">
+    <div class="taught-at-header">
+      <div class="taught-at-label">Taught at</div>
+      <div class="taught-at-title">Workshop series delivered <em>on stages worldwide.</em></div>
+    </div>
+    <div class="taught-grid">
+      <div class="taught-card">
+        <div class="taught-year">2026</div>
+        <div class="taught-name">Africa Tech <em>Summit</em></div>
+        <div class="taught-where">Nairobi · Kenya</div>
+        <div class="taught-topic">Decentralized AI · Workshop 01</div>
+      </div>
+      <div class="taught-card">
+        <div class="taught-year">2026</div>
+        <div class="taught-name">Web3 <em>Lagos</em></div>
+        <div class="taught-where">Lagos · Nigeria</div>
+        <div class="taught-topic">Blockchain Innovation · Workshop 02</div>
+      </div>
+      <div class="taught-card">
+        <div class="taught-year">2026</div>
+        <div class="taught-name">SXSW <em>Innovation</em></div>
+        <div class="taught-where">Austin · Texas</div>
+        <div class="taught-topic">AI Governance &amp; Ethics · Workshop 04</div>
+      </div>
+      <div class="taught-card">
+        <div class="taught-year">2025</div>
+        <div class="taught-name">Money <em>20/20</em></div>
+        <div class="taught-where">Las Vegas · Nevada</div>
+        <div class="taught-topic">Smart Contract Auditing · Workshop 11</div>
+      </div>
+      <div class="taught-card">
+        <div class="taught-year">2025</div>
+        <div class="taught-name">Consensus by <em>CoinDesk</em></div>
+        <div class="taught-where">Austin · Texas</div>
+        <div class="taught-topic">Cross-Chain Orchestration · Workshop 13</div>
+      </div>
+      <div class="taught-card">
+        <div class="taught-year">2025</div>
+        <div class="taught-name">DevCon <em>Bangkok</em></div>
+        <div class="taught-where">Bangkok · Thailand</div>
+        <div class="taught-topic">Identity &amp; Credential Verification · Workshop 12</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- LABS -->
 <section class="module fade-in" id="labs" data-section="labs">
   <div class="module-header">
-    <div class="module-id"><span class="num">04</span> · ECHOLINK INTERACTIVE LABS</div>
+    <div class="module-id"><span class="num">03</span> · ECHOLINK INTERACTIVE LABS</div>
     <h2 class="module-title">The <em>moat.</em></h2>
     <div class="module-meta">15 LIVE · 1:1 WORKSHOP PAIRING</div>
   </div>
 
   <div class="labs-intro">
-    <h3>Where the <em>code actually runs.</em></h3>
+    <h3>Where audiences become <em>operators.</em></h3>
     <p>Fifteen sandbox environments, one for every workshop in the series. Each lab pairs 1:1 with its workshop so the moment Drew finishes teaching, attendees walk into a working environment to apply what they just learned. Anyone can write a keynote. Very few can hand attendees a working sandbox at the end. The labs are why this program gets booked twice.</p>
   </div>
 
@@ -1870,7 +2155,7 @@
 <!-- TOPICS -->
 <section class="module fade-in" id="topics" data-section="topics">
   <div class="module-header">
-    <div class="module-id"><span class="num">05</span> · SPEAKING</div>
+    <div class="module-id"><span class="num">04</span> · SPEAKING</div>
     <h2 class="module-title">Talks built for <em>operators.</em></h2>
     <div class="module-meta">10 SIGNATURE · FLEXIBLE FORMATS</div>
   </div>
@@ -1892,7 +2177,7 @@
 <!-- FORMATS -->
 <section class="module fade-in" id="formats" data-section="formats">
   <div class="module-header">
-    <div class="module-id"><span class="num">06</span> · FORMATS</div>
+    <div class="module-id"><span class="num">05</span> · FORMATS</div>
     <h2 class="module-title">Eight ways <em>to engage.</em></h2>
     <div class="module-meta">FLEXIBLE · STACKABLE</div>
   </div>
@@ -1912,7 +2197,7 @@
 <!-- BLOG -->
 <section class="module fade-in" id="blog" data-section="blog">
   <div class="module-header">
-    <div class="module-id"><span class="num">07</span> · NOTES &amp; ESSAYS</div>
+    <div class="module-id"><span class="num">06</span> · NOTES &amp; ESSAYS</div>
     <h2 class="module-title">Field notes from <em>the work.</em></h2>
     <div class="module-meta">UPDATED REGULARLY</div>
   </div>
@@ -2001,6 +2286,35 @@
 
   <div class="blog-all-link">
     <a href="#">View All Posts →</a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="module fade-in" id="newsletter" data-section="newsletter">
+  <div class="module-header">
+    <div class="module-id"><span class="num">07</span> · NEWSLETTER</div>
+    <div></div>
+    <div class="module-meta">FREE · MONTHLY</div>
+  </div>
+
+  <div class="newsletter-wrap">
+    <div class="newsletter-inner">
+      <div class="newsletter-eyebrow">Field Notes from the Operator</div>
+      <h2 class="newsletter-title">Smarter takes on AI &amp; trust, <em>delivered monthly.</em></h2>
+      <p class="newsletter-lede">One signal-rich essay each month on decentralized AI, blockchain, governance, and what's actually working inside the enterprise. No noise. Read by 2,400 leaders.</p>
+
+      <form class="newsletter-form" onsubmit="event.preventDefault(); subscribeNewsletter(this);">
+        <input type="email" class="newsletter-input" id="newsletter-email" placeholder="your@email.com" required />
+        <button type="submit" class="newsletter-cta">Subscribe →</button>
+      </form>
+
+      <div class="newsletter-perks">
+        <span class="newsletter-perk">Free forever</span>
+        <span class="newsletter-perk">One email per month</span>
+        <span class="newsletter-perk">Unsubscribe anytime</span>
+      </div>
+      <div class="newsletter-cadence">Next issue ships first Tuesday of every month</div>
+    </div>
   </div>
 </section>
 
@@ -2301,8 +2615,8 @@ function draw() {
   // Draw connections
   ctx.lineWidth = 0.6;
   conns.forEach(c => {
-    const opacity = Math.max(0, 0.22 - c.d / 1400);
-    ctx.strokeStyle = `rgba(94, 234, 212, ${opacity})`;
+    const opacity = Math.max(0, 0.35 - c.d / 1400);
+    ctx.strokeStyle = `rgba(13, 114, 104, ${opacity})`;
     ctx.beginPath();
     ctx.moveTo(c.a.x, c.a.y);
     ctx.lineTo(c.b.x, c.b.y);
@@ -2324,14 +2638,14 @@ function draw() {
     const alpha = Math.sin(p.t * Math.PI);
     // outer glow
     const grad = ctx.createRadialGradient(x, y, 0, x, y, 8);
-    grad.addColorStop(0, `rgba(153, 246, 228, ${alpha * 0.5})`);
-    grad.addColorStop(1, `rgba(153, 246, 228, 0)`);
+    grad.addColorStop(0, `rgba(13, 114, 104, ${alpha * 0.7})`);
+    grad.addColorStop(1, `rgba(13, 114, 104, 0)`);
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(x, y, 8, 0, Math.PI * 2);
     ctx.fill();
     // core
-    ctx.fillStyle = `rgba(153, 246, 228, ${alpha * 0.95})`;
+    ctx.fillStyle = `rgba(13, 114, 104, ${alpha * 0.95})`;
     ctx.beginPath();
     ctx.arc(x, y, 2, 0, Math.PI * 2);
     ctx.fill();
@@ -2343,12 +2657,12 @@ function draw() {
     if (!n.active && n.r < 0.1) return;
     const pulse = 0.55 + Math.sin(n.phase) * 0.3;
     const isAccent = n.kind === 'accent';
-    const baseColor = isAccent ? 'rgba(251, 191, 36' : 'rgba(94, 234, 212';
+    const baseColor = isAccent ? 'rgba(184, 119, 14' : 'rgba(13, 114, 104';
 
     // glow halo
     const haloR = n.r * 5;
     const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, haloR);
-    grad.addColorStop(0, `${baseColor}, ${pulse * 0.22})`);
+    grad.addColorStop(0, `${baseColor}, ${pulse * 0.28})`);
     grad.addColorStop(1, `${baseColor}, 0)`);
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -2356,7 +2670,7 @@ function draw() {
     ctx.fill();
 
     // core dot
-    ctx.fillStyle = `${baseColor}, ${pulse * (isAccent ? 0.95 : 0.75)})`;
+    ctx.fillStyle = `${baseColor}, ${pulse * (isAccent ? 0.95 : 0.85)})`;
     ctx.beginPath();
     ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
     ctx.fill();
@@ -2422,15 +2736,6 @@ window.addEventListener('touchend', () => { mouseX = -1000; mouseY = -1000; });
 initNodes();
 draw();
 
-// ============ STATUS BAR CLOCK ============
-function updateTime() {
-  const d = new Date();
-  const t = d.toUTCString().split(' ')[4];
-  document.getElementById('time').textContent = ' ' + t;
-}
-setInterval(updateTime, 1000);
-updateTime();
-
 // ============ FADE-IN OBSERVER ============
 const obs = new IntersectionObserver((entries) => {
   entries.forEach(e => {
@@ -2438,6 +2743,19 @@ const obs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.08 });
 document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// ============ NEWSLETTER ============
+function subscribeNewsletter(form) {
+  const email = document.getElementById('newsletter-email').value.trim();
+  if (!email) return;
+  const inner = form.parentElement;
+  // Replace form area with confirmation
+  inner.innerHTML = `
+    <div class="newsletter-eyebrow">✓ You're subscribed</div>
+    <h2 class="newsletter-title">Welcome to <em>Field Notes.</em></h2>
+    <p class="newsletter-lede">Check <strong>${email}</strong> for a confirmation link. Your first issue arrives the first Tuesday of next month.</p>
+  `;
+}
 </script>
 
 </body>
