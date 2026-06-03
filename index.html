@@ -298,6 +298,24 @@
     display: block;
     margin-top: 0.5rem;
   }
+  .hero-meta .hero-expertise {
+    display: block;
+    margin-top: 1.1rem;
+    margin-bottom: 0.4rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.35rem, 3.4vw, 2.3rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: var(--teal-bright);
+    text-transform: none;
+  }
+  .hero-meta .hero-expertise strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--teal);
+  }
   @media (max-width: 640px) {
     .hero-meta { font-size: 0.78rem; }
     .hero-meta .sep { margin: 0 0.4rem; }
@@ -339,7 +357,7 @@
   .btn-ghost {
     border-color: var(--fg);
     color: var(--fg);
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(8px);
   }
   .btn-ghost:hover {
@@ -460,7 +478,7 @@
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
     backdrop-filter: blur(4px);
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.6);
   }
   .pillar {
     border-right: 1px solid var(--line);
@@ -538,7 +556,7 @@
   }
   .about-aside {
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(12px);
     padding: 2rem;
     font-family: 'JetBrains Mono', monospace;
@@ -626,7 +644,7 @@
     border: 1px solid var(--line-bright);
     background:
       linear-gradient(135deg, rgba(13, 114, 104, 0.06) 0%, transparent 60%),
-      rgba(255, 255, 255, 0.5);
+      rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(8px);
     padding: 2.5rem 2rem;
     margin-bottom: 3rem;
@@ -788,7 +806,7 @@
     gap: 0;
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(4px);
   }
   .workshop {
@@ -848,7 +866,7 @@
   .workshop.flagship {
     background:
       linear-gradient(135deg, rgba(13, 114, 104, 0.08), transparent 70%),
-      rgba(255, 255, 255, 0.5);
+      rgba(255, 255, 255, 0.6);
   }
   .workshop.flagship::before {
     content: 'FLAGSHIP';
@@ -901,7 +919,7 @@
     border: 1px solid var(--line);
     border-radius: 4px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);
   }
   .labs-header {
@@ -909,7 +927,7 @@
     grid-template-columns: 90px 1fr 140px 140px 70px;
     gap: 0;
     padding: 0.9rem 1.5rem;
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.65);
     border-bottom: 1px solid var(--line);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
@@ -1073,7 +1091,7 @@
     overflow: hidden;
   }
   .format {
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(6px);
     padding: 1.75rem 1.5rem;
     transition: all 0.3s;
@@ -1129,7 +1147,7 @@
     gap: 1.5rem;
   }
   .blog-card {
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(8px);
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -1246,7 +1264,7 @@
   .blog-featured {
     background:
       linear-gradient(135deg, rgba(13, 114, 104, 0.08), transparent 70%),
-      rgba(255, 255, 255, 0.65);
+      rgba(255, 255, 255, 0.7);
   }
   .blog-featured::after {
     content: 'FEATURED';
@@ -1296,7 +1314,7 @@
     border: 1px solid var(--line-bright);
     background:
       linear-gradient(135deg, rgba(13, 114, 104, 0.04) 0%, transparent 60%),
-      rgba(255, 255, 255, 0.55);
+      rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(8px);
     padding: 4rem 3rem;
     border-radius: 6px;
@@ -1524,7 +1542,7 @@
     overflow: hidden;
   }
   .social-card {
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(6px);
     padding: 1.75rem 1rem;
     text-decoration: none;
@@ -1571,7 +1589,7 @@
     .contact-channels { grid-template-columns: 1fr; }
   }
   .contact-channel {
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(6px);
     padding: 1.75rem 1.5rem;
     text-align: left;
@@ -1625,6 +1643,70 @@
   }
   footer a { color: var(--teal-bright); text-decoration: none; font-weight: 600; }
   footer a:hover { color: #ffffff; }
+
+  /* ============ DROPDOWN (details) ============ */
+  .dropdown {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .dropdown + .dropdown { margin-top: 1rem; }
+  .dropdown[open] {
+    border-color: var(--line-bright);
+    box-shadow: 0 10px 30px rgba(13, 114, 104, 0.08);
+  }
+  .dropdown > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(1.3rem, 2.6vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    transition: color 0.2s, background 0.2s;
+  }
+  .dropdown > summary::-webkit-details-marker { display: none; }
+  .dropdown > summary::marker { content: ''; }
+  .dropdown > summary em { font-style: italic; color: var(--teal); font-weight: 500; }
+  .dropdown > summary:hover { color: var(--teal-bright); background: rgba(13, 114, 104, 0.04); }
+  .dd-chevron {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line-bright);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--teal);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    transition: transform 0.35s ease, background 0.2s, color 0.2s;
+  }
+  .dropdown > summary:hover .dd-chevron { background: rgba(13, 114, 104, 0.08); }
+  .dropdown[open] > summary { border-bottom: 1px solid var(--line); }
+  .dropdown[open] > summary .dd-chevron { transform: rotate(180deg); }
+  .dropdown .dd-body { padding: 1.75rem; }
+  .dropdown .dd-body > :last-child { margin-bottom: 0; }
+  .dropdown .labs-table {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .dropdown .topics-list { border-top: none; }
+  @media (max-width: 600px) {
+    .dropdown > summary { padding: 1.2rem 1.25rem; }
+    .dropdown .dd-body { padding: 1.25rem; }
+  }
 
   /* ============ FADE ANIMATIONS ============ */
   .fade-in {
@@ -1988,11 +2070,13 @@
     <span class="roles-line">
       <span class="role">Drew Kunle</span><span class="sep">/</span><span class="role">Speaker</span><span class="sep">·</span><span class="role">Workshop Leader</span><span class="sep">·</span><span class="role">Enterprise Innovation Consultant</span>
     </span>
-    <span class="credentials">Twenty years of integration · Fifteen productized workshops · Fifteen interactive labs</span>
+    <span class="hero-expertise">Expert in <strong>Decentralized AI</strong> &amp; <strong>Quantum Technology</strong> Strategist</span>
+    <span class="credentials">Twenty years of integration · Sixteen productized workshops · Sixteen interactive labs</span>
   </div>
 
   <div class="hero-ctas">
     <a href="#contact" class="btn btn-primary">Book a Keynote <span class="arrow">→</span></a>
+    <a href="#contact" class="btn btn-primary">Book a Workshop <span class="arrow">→</span></a>
     <a href="#workshops" class="btn btn-ghost">See the Series <span class="arrow">→</span></a>
   </div>
 
@@ -2002,7 +2086,6 @@
 <!-- ABOUT -->
 <section class="module fade-in" id="about" data-section="about">
   <div class="module-header">
-    <div class="module-id"><span class="num">01</span> · OPERATOR</div>
     <h2 class="module-title">About Drew <em>Kunle.</em></h2>
     <div class="module-meta">PROFILE / DREW.K</div>
   </div>
@@ -2011,7 +2094,9 @@
     <div class="about-prose">
       <p>Drew Kunle is one of the most distinctive voices on decentralized AI, digital trust, and enterprise transformation working today. An enterprise integration architect, founder of Echolink Solutions, and international speaker on the future of trusted intelligence, he is the go-to expert for organizations that need to do more than talk about AI and blockchain. They need to ship it. His career spans twenty years and three continents, with engagements at JB Hunt, BioWorld Merchandising, Google, Delta Airlines, and Arrowhead Engineering. He consistently earns standing ovations and repeat bookings from conferences, universities, and corporate stages across North America, Europe, Asia, South America, and Africa.</p>
 
-      <p>His pioneering work on Decentralized AI, the trust infrastructure layer beneath the next generation of intelligent systems, and his fifteen interactive sandbox labs paired one-to-one with his workshop series, have established him as the leading authority on how AI, blockchain, and digital identity will actually operate inside the enterprise. <strong>He teaches it while you experience it in a working lab.</strong> Most speakers hand audiences a slide deck and a takeaway sheet. Drew hands them an environment they can log into the moment they leave the room.</p>
+      <p>His pioneering work on Decentralized AI, the trust infrastructure layer beneath the next generation of intelligent systems, and his sixteen interactive sandbox labs paired one-to-one with his workshop series, have established him as the leading authority on how AI, blockchain, and digital identity will actually operate inside the enterprise. <strong>He teaches it while you experience it in a working lab.</strong> Most speakers hand audiences a slide deck and a takeaway sheet. Drew hands them an environment they can log into the moment they leave the room.</p>
+
+      <p>Increasingly, his work runs ahead of the curve into Quantum Technology, the next force set to reshape how intelligence is computed and how trust is secured. He helps leaders understand what quantum computing means for AI, where post-quantum cryptography protects the systems they are building today, and how decentralized AI and quantum infrastructure converge. He teaches it the same way he teaches everything else, at conferences and inside hands-on labs where teams can see it work rather than just hear about it.</p>
 
       <p class="lead">"The next decade isn't about bigger models. It's about who owns them, who can audit them, and whether the data feeding them can be trusted."</p>
 
@@ -2045,9 +2130,8 @@
 <!-- WORKSHOPS -->
 <section class="module fade-in" id="workshops" data-section="workshops">
   <div class="module-header">
-    <div class="module-id"><span class="num">02</span> · WORKSHOP SERIES</div>
-    <h2 class="module-title">Fifteen programs. <em>Real labs.</em></h2>
-    <div class="module-meta">15 MODULES · STACKABLE</div>
+    <div></div>
+    <div class="module-meta">16 MODULES · STACKABLE</div>
   </div>
 
   <div class="workshops-banner">
@@ -2055,6 +2139,9 @@
     <h2>The Future of <em>Decentralized AI</em> &amp; Digital Trust</h2>
   </div>
 
+  <details class="dropdown">
+    <summary>Sixteen programs. <em>Real labs.</em><span class="dd-chevron">▾</span></summary>
+    <div class="dd-body">
   <div class="workshops-grid">
     <div class="workshop flagship"><div class="w-num">Workshop 01</div><div class="w-title"><em>Decentralized</em> AI</div><div class="w-tag">Hands-on · Flagship</div></div>
     <div class="workshop"><div class="w-num">Workshop 02</div><div class="w-title">Blockchain Innovation</div><div class="w-tag">Web3 · Enterprise</div><div class="w-arrow">↗</div></div>
@@ -2071,13 +2158,14 @@
     <div class="workshop"><div class="w-num">Workshop 13</div><div class="w-title"><em>Cross-Chain</em> Orchestration</div><div class="w-tag">Multi-chain · Bridges</div><div class="w-arrow">↗</div></div>
     <div class="workshop"><div class="w-num">Workshop 14</div><div class="w-title">Blockchain <em>Security</em></div><div class="w-tag">Threats · Defense</div><div class="w-arrow">↗</div></div>
     <div class="workshop"><div class="w-num">Workshop 15</div><div class="w-title"><em>Introduction</em> to Blockchain</div><div class="w-tag">Foundations · Beginners</div><div class="w-arrow">↗</div></div>
+    <div class="workshop"><div class="w-num">Workshop 16</div><div class="w-title"><em>Quantum AI</em> &amp; Post-Quantum Trust</div><div class="w-tag">Quantum · Cryptography</div><div class="w-arrow">↗</div></div>
   </div>
-
-  <div class="taught-at">
-    <div class="taught-at-header">
-      <div class="taught-at-label">Taught at</div>
-      <div class="taught-at-title">Workshop series delivered <em>on stages worldwide.</em></div>
     </div>
+  </details>
+
+  <details class="dropdown taught-at">
+    <summary>Workshop series delivered <em>on stages worldwide</em><span class="dd-chevron">▾</span></summary>
+    <div class="dd-body">
     <div class="taught-grid">
       <div class="taught-card">
         <div class="taught-year">2026</div>
@@ -2115,23 +2203,32 @@
         <div class="taught-where">Bangkok · Thailand</div>
         <div class="taught-topic">Identity &amp; Credential Verification · Workshop 12</div>
       </div>
+      <div class="taught-card">
+        <div class="taught-year">2026</div>
+        <div class="taught-name">Quantum <em>World Congress</em></div>
+        <div class="taught-where">Washington · D.C.</div>
+        <div class="taught-topic">Quantum AI &amp; Post-Quantum Trust · Workshop 16</div>
+      </div>
     </div>
-  </div>
+    </div>
+  </details>
 </section>
 
 <!-- LABS -->
 <section class="module fade-in" id="labs" data-section="labs">
   <div class="module-header">
-    <div class="module-id"><span class="num">03</span> · ECHOLINK INTERACTIVE LABS</div>
     <h2 class="module-title">The <em>moat.</em></h2>
-    <div class="module-meta">15 LIVE · 1:1 WORKSHOP PAIRING</div>
+    <div class="module-meta">16 LIVE · 1:1 WORKSHOP PAIRING</div>
   </div>
 
   <div class="labs-intro">
     <h3>Where audiences become <em>operators.</em></h3>
-    <p>Fifteen sandbox environments, one for every workshop in the series. Each lab pairs 1:1 with its workshop so the moment Drew finishes teaching, attendees walk into a working environment to apply what they just learned. Anyone can write a keynote. Very few can hand attendees a working sandbox at the end. The labs are why this program gets booked twice.</p>
+    <p>Sixteen sandbox environments, one for every workshop in the series. Each lab pairs 1:1 with its workshop so the moment Drew finishes teaching, attendees walk into a working environment to apply what they just learned. Anyone can write a keynote. Very few can hand attendees a working sandbox at the end. The labs are why this program gets booked twice. The newest, a Quantum AI and post-quantum trust lab, lets teams experience where quantum computing meets decentralized AI firsthand.</p>
   </div>
 
+  <details class="dropdown">
+    <summary>The sixteen <em>interactive labs</em><span class="dd-chevron">▾</span></summary>
+    <div class="dd-body">
   <div class="labs-table">
     <div class="labs-header"><div>ID</div><div>LAB</div><div>STATUS</div><div>PAIRS WITH</div><div>SIZE</div></div>
     <div class="lab-row"><div class="lr-id">Lab 01</div><div class="lr-name">Decentralized AI Agents</div><div class="lr-status ready">Live</div><div class="lr-pairs">Workshop 01</div><div class="lr-meta">10–25</div></div>
@@ -2149,17 +2246,22 @@
     <div class="lab-row"><div class="lr-id">Lab 13</div><div class="lr-name">Cross-Chain Orchestration</div><div class="lr-status ready">Live</div><div class="lr-pairs">Workshop 13</div><div class="lr-meta">10–25</div></div>
     <div class="lab-row"><div class="lr-id">Lab 14</div><div class="lr-name">Blockchain Security</div><div class="lr-status ready">Live</div><div class="lr-pairs">Workshop 14</div><div class="lr-meta">10–25</div></div>
     <div class="lab-row"><div class="lr-id">Lab 15</div><div class="lr-name">Introduction to Blockchain</div><div class="lr-status ready">Live</div><div class="lr-pairs">Workshop 15</div><div class="lr-meta">10–25</div></div>
+    <div class="lab-row"><div class="lr-id">Lab 16</div><div class="lr-name">Quantum AI &amp; Post-Quantum Trust</div><div class="lr-status ready">Live</div><div class="lr-pairs">Workshop 16</div><div class="lr-meta">10–25</div></div>
   </div>
+    </div>
+  </details>
 </section>
 
 <!-- TOPICS -->
 <section class="module fade-in" id="topics" data-section="topics">
   <div class="module-header">
-    <div class="module-id"><span class="num">04</span> · SPEAKING</div>
-    <h2 class="module-title">Talks built for <em>operators.</em></h2>
-    <div class="module-meta">10 SIGNATURE · FLEXIBLE FORMATS</div>
+    <div></div>
+    <div class="module-meta">12 SIGNATURE · FLEXIBLE FORMATS</div>
   </div>
 
+  <details class="dropdown">
+    <summary>Talks built for <em>practitioners</em><span class="dd-chevron">▾</span></summary>
+    <div class="dd-body">
   <div class="topics-list">
     <div class="topic-row flagship"><div class="t-num">Talk 01</div><div class="t-title">Decentralized AI: <em>Who owns intelligence in the future?</em></div><div class="t-meta">Flagship · 45 min <span class="t-arrow">→</span></div></div>
     <div class="topic-row"><div class="t-num">Talk 02</div><div class="t-title">AI + Blockchain for <em>Supply Chain Traceability</em></div><div class="t-meta">Keynote · 45 min <span class="t-arrow">→</span></div></div>
@@ -2171,17 +2273,23 @@
     <div class="topic-row"><div class="t-num">Talk 08</div><div class="t-title"><em>Digital Identity</em> for a Verifiable World</div><div class="t-meta">Keynote · 45 min <span class="t-arrow">→</span></div></div>
     <div class="topic-row"><div class="t-num">Talk 09</div><div class="t-title"><em>Tokenization:</em> what gets traded next</div><div class="t-meta">Keynote · 45 min <span class="t-arrow">→</span></div></div>
     <div class="topic-row"><div class="t-num">Talk 10</div><div class="t-title">Web3 for <em>Entrepreneurs</em></div><div class="t-meta">Workshop · 60–120 min <span class="t-arrow">→</span></div></div>
+    <div class="topic-row flagship"><div class="t-num">Talk 11</div><div class="t-title"><em>Quantum &amp; AI:</em> the next computing shift</div><div class="t-meta">Keynote · 45 min <span class="t-arrow">→</span></div></div>
+    <div class="topic-row"><div class="t-num">Talk 12</div><div class="t-title">Post-Quantum <em>Security &amp; Trust</em></div><div class="t-meta">Keynote · 45 min <span class="t-arrow">→</span></div></div>
   </div>
+    </div>
+  </details>
 </section>
 
 <!-- FORMATS -->
 <section class="module fade-in" id="formats" data-section="formats">
   <div class="module-header">
-    <div class="module-id"><span class="num">05</span> · FORMATS</div>
-    <h2 class="module-title">Eight ways <em>to engage.</em></h2>
+    <div></div>
     <div class="module-meta">FLEXIBLE · STACKABLE</div>
   </div>
 
+  <details class="dropdown">
+    <summary>Eight ways <em>to engage</em><span class="dd-chevron">▾</span></summary>
+    <div class="dd-body">
   <div class="formats-grid">
     <div class="format"><div class="f-duration">45–60 min</div><div class="f-title">Keynote</div><div class="f-desc">Single-topic main-stage talk for conferences, summits, and corporate events.</div><div class="f-arrow">↗</div></div>
     <div class="format"><div class="f-duration">3–4 hours</div><div class="f-title">Half-Day Workshop</div><div class="f-desc">Deep dive with live examples and small-group exercises. Best for tracks and breakouts.</div><div class="f-arrow">↗</div></div>
@@ -2192,16 +2300,20 @@
     <div class="format"><div class="f-duration">Pre-conference</div><div class="f-title">Conference Masterclass</div><div class="f-desc">Premium pre-conference or breakout session for attendees who want depth.</div><div class="f-arrow">↗</div></div>
     <div class="format"><div class="f-duration">60 min</div><div class="f-title">Panel &amp; Fireside</div><div class="f-desc">Moderated discussion or panel anchor on decentralized AI, governance, and trust.</div><div class="f-arrow">↗</div></div>
   </div>
+    </div>
+  </details>
 </section>
 
 <!-- BLOG -->
 <section class="module fade-in" id="blog" data-section="blog">
   <div class="module-header">
-    <div class="module-id"><span class="num">06</span> · NOTES &amp; ESSAYS</div>
-    <h2 class="module-title">Field notes from <em>the work.</em></h2>
+    <div></div>
     <div class="module-meta">UPDATED REGULARLY</div>
   </div>
 
+  <details class="dropdown">
+    <summary>Field notes from <em>the work</em><span class="dd-chevron">▾</span></summary>
+    <div class="dd-body">
   <div class="blog-grid">
 
     <a href="#" class="blog-card blog-featured">
@@ -2287,12 +2399,13 @@
   <div class="blog-all-link">
     <a href="#">View All Posts →</a>
   </div>
+    </div>
+  </details>
 </section>
 
 <!-- NEWSLETTER -->
 <section class="module fade-in" id="newsletter" data-section="newsletter">
   <div class="module-header">
-    <div class="module-id"><span class="num">07</span> · NEWSLETTER</div>
     <div></div>
     <div class="module-meta">FREE · MONTHLY</div>
   </div>
